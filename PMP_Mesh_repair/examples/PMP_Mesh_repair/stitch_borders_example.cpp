@@ -1,3 +1,10 @@
+/**
+ * @file stitch_borders_example.cpp
+ * @brief 边界缝合示例（技术点 2.1.2 错误修复）
+ *
+ * 【功能】匹配几何上重合但拓扑上分离的边界边，将它们缝合为一条共享边。
+ * 【对应技术点】2.1.2 错误修复 → 缝隙/自由边修复
+ */
 
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Polyhedron_3.h>

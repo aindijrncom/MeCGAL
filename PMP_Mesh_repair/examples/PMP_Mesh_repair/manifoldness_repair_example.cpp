@@ -1,3 +1,10 @@
+/**
+ * @file manifoldness_repair_example.cpp
+ * @brief 非流形顶点修复示例（技术点 2.1.1/2.1.2）
+ *
+ * 【功能】检测非流形顶点，通过顶点复制+分裂修复拓扑，使网格成为流形。
+ * 【对应技术点】2.1.1 错误检测 + 2.1.2 错误修复 → 非流形修复
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Surface_mesh.h>
 

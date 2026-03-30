@@ -1,3 +1,10 @@
+/**
+ * @file mesh_optimization_example.cpp
+ * @brief 网格优化（Perturb/Exude）示例（技术点 2.3.3 质量优化）
+ *
+ * 【功能】Sliver Perturb + Exude 两阶段优化，消除退化四面体。
+ * 【对应技术点】2.3.3 质量优化 → sliver 消除
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Mesh_triangulation_3.h>

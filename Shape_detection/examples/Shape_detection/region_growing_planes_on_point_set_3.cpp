@@ -1,3 +1,11 @@
+/**
+ * @file region_growing_planes_on_point_set_3.cpp
+ * @brief Region Growing 平面检测示例（技术点 2.1.3 特征检测）
+ *
+ * 【功能】从 3D 点云中用区域增长算法检测平面，输出分色点集。
+ * 【算法】K 近邻 + 最小二乘拟合 + 法向量/距离阈值过滤。
+ * 【对应技术点】2.1.3 特征处理 → 曲面特征检测
+ */
 #include <CGAL/Point_set_3.h>
 #include <CGAL/Point_set_3/IO.h>
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>

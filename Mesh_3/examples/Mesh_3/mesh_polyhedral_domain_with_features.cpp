@@ -1,3 +1,10 @@
+/**
+ * @file mesh_polyhedral_domain_with_features.cpp
+ * @brief 特征保持体网格生成示例（技术点 2.1.3 + 2.2.2 + 2.3.1）
+ *
+ * 【功能】detect_features() 自动检测尖锐边后，在 Mesh_3 中保持特征线约束。
+ * 【对应技术点】2.1.3 特征处理 + 2.2.2 边界条件继承 + 2.3.1 背景体网格
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Mesh_triangulation_3.h>

@@ -1,3 +1,10 @@
+/**
+ * @file remesh_polyhedral_surface.cpp
+ * @brief 表面重网格化示例（技术点 2.3.2 后处理 + 2.2.3 表面网格）
+ *
+ * 【功能】利用 surface_only() 仅对表面进行重网格化，输出高质量三角面片。
+ * 【对应技术点】2.3.2 后处理 + 2.2.3 表面网格生成
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Mesh_triangulation_3.h>

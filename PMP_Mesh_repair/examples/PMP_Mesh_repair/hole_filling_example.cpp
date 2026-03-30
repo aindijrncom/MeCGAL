@@ -1,3 +1,10 @@
+/**
+ * @file hole_filling_example.cpp
+ * @brief 孔洞修复三合一管线示例（技术点 2.1.2 错误修复）
+ *
+ * 【功能】检测边界孔洞 → 三角化 → 细化 → 光顺（Fair），三步一体。
+ * 【对应技术点】2.1.2 错误修复 → 孔洞填充
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Polyhedron_3.h>
 

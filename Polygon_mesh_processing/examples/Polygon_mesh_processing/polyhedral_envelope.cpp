@@ -1,3 +1,10 @@
+/**
+ * @file polyhedral_envelope.cpp
+ * @brief 多面体包络查询示例（技术点 2.2.4 防接触 + 2.3.3 质量约束）
+ *
+ * 【功能】构建多面体包络，查询三角形是否在包络容差范围内。
+ * 【对应技术点】2.2.4 防接触 → 几何偏差约束
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Polyhedral_envelope.h>
 #include <CGAL/Surface_mesh.h>

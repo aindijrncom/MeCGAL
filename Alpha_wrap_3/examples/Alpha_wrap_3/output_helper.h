@@ -11,7 +11,7 @@ std::string generate_output_name(std::string input_name,
   input_name = input_name.substr(0, input_name.find_last_of("."));
   std::string output_name = input_name
                             + "_" + std::to_string(static_cast<int>(alpha))
-                            + "_" + std::to_string(static_cast<int>(offset)) + ".off";
+                            + "_" + std::to_string(static_cast<int>(offset)) + ".stl";
 
   return output_name;
 }

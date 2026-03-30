@@ -1,3 +1,11 @@
+/**
+ * @file efficient_RANSAC_basic.cpp
+ * @brief RANSAC 平面检测基础示例（技术点 2.1.3 特征检测）
+ *
+ * 【功能】从带法向量点云中自动检测平面形状（Plane）。
+ * 【算法】Efficient RANSAC 随机采样一致性算法。
+ * 【对应技术点】2.1.3 特征处理 → 自动特征线检测
+ */
 #if defined (_MSC_VER) && !defined (_WIN64)
 #pragma warning(disable:4244) // boost::number_distance::distance()
                               // converts 64 to 32 bits integers

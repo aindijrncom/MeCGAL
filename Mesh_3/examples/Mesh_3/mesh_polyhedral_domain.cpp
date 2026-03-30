@@ -1,3 +1,11 @@
+/**
+ * @file mesh_polyhedral_domain.cpp
+ * @brief Delaunay 细化体网格生成示例（技术点 2.3.1）
+ *
+ * 【功能】从多面体域生成四面体网格，支持两阶段细化与流形输出。
+ * 【算法】make_mesh_3 + refine_mesh_3，参数控制 facet/cell 尺寸。
+ * 【对应技术点】2.3.1 背景体网格生成
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Mesh_triangulation_3.h>

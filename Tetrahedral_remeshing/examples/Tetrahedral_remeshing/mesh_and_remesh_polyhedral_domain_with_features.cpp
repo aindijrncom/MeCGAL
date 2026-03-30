@@ -1,3 +1,22 @@
+/**
+ * @file mesh_and_remesh_polyhedral_domain_with_features.cpp
+ * @brief 特征约束 Mesh_3 + 四面体重网格化管线示例（技术点 2.2.2/2.3.2/2.3.3）
+ *
+ * 【功能概述】
+ *   演示了完整的 Mesh_3 → 四面体重网格化管线：
+ *   1. detect_features() 检测特征边
+ *   2. make_mesh_3() 生成体积网格 (C3t3)
+ *   3. convert_to_triangulation_3() 提取约束边
+ *   4. tetrahedral_isotropic_remeshing() 优化（保持特征线）
+ *
+ * 【运行方式】
+ *   mesh_and_remesh [...] [输入.off] [iterations]
+ *   - 默认输入：meshes/fandisk.off，5 轮迭代
+ *   - 输出：out_remeshed.mesh (MEDIT 格式)
+ *
+ * 【对应技术点】
+ *   2.2.2 边界条件继承 + 2.3.2 后处理 + 2.3.3 质量优化
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Mesh_triangulation_3.h>
@@ -66,31 +85,33 @@ int main(int argc, char* argv[])
     return EXIT_FAILURE;
   }
 
-  // Create domain
+  // ========== 第一步：构建域并检测特征 ==========
   Mesh_domain domain(mesh);
+  domain.detect_features(); // 自动检测尖锐边和角点
 
-  // Get sharp features
-  domain.detect_features();
+  // ========== 第二步：设置网格生成的质量标准 ==========
+  const double size = 0.072; // 目标边长
+  Mesh_criteria criteria(edge_size = size,         // 特征边长
+                         facet_angle = 25,          // 最小面片角度约束
+                         facet_size = size,         // 最大面片尺寸
+                         facet_distance = 0.1 * size, // 面片与表面的距离偏差
+                         cell_radius_edge_ratio = 2,  // 单元卫测比
+                         cell_size = size);           // 最大单元尺寸
 
-  // Mesh criteria
-  const double size = 0.072;
-  Mesh_criteria criteria(edge_size = size,
-                         facet_angle = 25,
-                         facet_size = size,
-                         facet_distance = 0.1 * size,
-                         cell_radius_edge_ratio = 2,
-                         cell_size = size);
-
-  // Mesh generation
+  // ========== 第三步：生成体积网格 ==========
+  // no_perturb() + no_exude()：跳过优化步骤（由重网格化完成）
   C3t3 c3t3 = CGAL::make_mesh_3<C3t3>(domain, criteria, no_perturb(), no_exude());
 
+  // 提取约束边（特征线）
   Constraints_set constraints;
   Constraints_pmap constraints_pmap(constraints);
 
+  // C3t3 → Triangulation_3 转换，同时提取约束边信息
   Triangulation_3 tr = CGAL::convert_to_triangulation_3(std::move(c3t3),
     edge_is_constrained_map(constraints_pmap));
 
-  // Remeshing
+  // ========== 第四步：四面体等距重网格化 ==========
+  // 约束边在重网格化过程中保持不动，保证特征线完整性
   CGAL::tetrahedral_isotropic_remeshing(tr, size,
     number_of_iterations(nb_iter)
     .edge_is_constrained_map(constraints_pmap));

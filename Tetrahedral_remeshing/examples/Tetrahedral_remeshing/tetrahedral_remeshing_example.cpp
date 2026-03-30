@@ -1,3 +1,10 @@
+/**
+ * @file tetrahedral_remeshing_example.cpp
+ * @brief 等距四面体重网格化示例（技术点 2.3.2 + 2.3.3）
+ *
+ * 【功能】对随机四面体剖分进行等距重网格化，给定目标边长。
+ * 【对应技术点】2.3.2 后处理 + 2.3.3 质量优化
+ */
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 
 #include <CGAL/Tetrahedral_remeshing/Remeshing_triangulation_3.h>

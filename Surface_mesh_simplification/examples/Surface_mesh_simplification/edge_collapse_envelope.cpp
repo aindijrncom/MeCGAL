@@ -1,3 +1,10 @@
+/**
+ * @file edge_collapse_envelope.cpp
+ * @brief 包络约束边折叠简化示例（技术点 2.3.3 质量约束）
+ *
+ * 【功能】在多面体包络 + 法线变化滤波器约束下进行最大化简化。
+ * 【对应技术点】2.3.3 质量优化 → 包络约束简化
+ */
 #include <CGAL/Simple_cartesian.h>
 #include <CGAL/Surface_mesh.h>
 
